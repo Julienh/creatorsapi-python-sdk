@@ -29,7 +29,6 @@ from typing_extensions import Annotated
 from creatorsapi_python_sdk.models.availability import Availability
 from creatorsapi_python_sdk.models.condition import Condition
 from creatorsapi_python_sdk.models.delivery_flag import DeliveryFlag
-from creatorsapi_python_sdk.models.merchant import Merchant
 from creatorsapi_python_sdk.models.search_items_resource import SearchItemsResource
 from creatorsapi_python_sdk.models.sort_by import SortBy
 from typing import Optional, Set
@@ -53,16 +52,16 @@ class SearchItemsRequestContent(BaseModel):
     keywords: Optional[Annotated[str, Field(strict=True, max_length=1000)]] = Field(default=None, description="A word or phrase that describes an item i.e. the search query.")
     languages_of_preference: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=1000)]], Field(max_length=1)]] = Field(default=None, description="Languages in order of preference in which the item information should be returned in response. By default the item information is returned in the default language of the marketplace.", alias="languagesOfPreference")
     max_price: Optional[Union[Annotated[float, Field(strict=True, ge=1)], Annotated[int, Field(strict=True, ge=1)]]] = Field(default=None, description="The MaxPrice parameter filters search results to items with at least one offer price below the specified value.", alias="maxPrice")
-    merchant: Optional[Merchant] = None
     min_price: Optional[Union[Annotated[float, Field(strict=True, ge=1)], Annotated[int, Field(strict=True, ge=1)]]] = Field(default=None, description="The MinPrice parameter filters search results to items with at least one offer price above the specified value.", alias="minPrice")
     min_reviews_rating: Optional[Union[Annotated[float, Field(le=4, strict=True, ge=1)], Annotated[int, Field(le=4, strict=True, ge=1)]]] = Field(default=None, description="The MinReviewsRating parameter filters search results to items with customer review ratings above specified value.", alias="minReviewsRating")
     min_saving_percent: Optional[Union[Annotated[float, Field(le=99, strict=True, ge=1)], Annotated[int, Field(le=99, strict=True, ge=1)]]] = Field(default=None, description="The MinSavingPercent parameter filters search results to items with at least one offer having saving percentage above the specified value.", alias="minSavingPercent")
-    partner_tag: Optional[Annotated[str, Field(strict=True, max_length=64)]] = Field(default=None, description="An alphanumeric token that uniquely identifies a partner. If the value of PartnerType is Associates, enter your Store Id or tracking ID.", alias="partnerTag")
+    partner_tag: Annotated[str, Field(strict=True, max_length=64)] = Field(description="Unique Id for a partner. This is used to identify the associate tag for tracking affiliate commissions. Example: 'xyz-20'", alias="partnerTag")
+    properties: Optional[Dict[str, Annotated[str, Field(strict=True)]]] = Field(default=None, description="Reserved parameter for specifying key-value pairs. This is a flexible mechanism for passing additional context or metadata to the API.")
     resources: Optional[Annotated[List[SearchItemsResource], Field(max_length=100)]] = Field(default=None, description="List of resources for SearchItems operation which specify the values to return.")
     search_index: Optional[Annotated[str, Field(strict=True, max_length=1000)]] = Field(default=None, description="Indicates the product category to search. SearchIndex values differ by marketplace.", alias="searchIndex")
     sort_by: Optional[SortBy] = Field(default=None, alias="sortBy")
     title: Optional[Annotated[str, Field(strict=True, max_length=1000)]] = Field(default=None, description="Title associated with the item.")
-    __properties: ClassVar[List[str]] = ["actor", "artist", "author", "availability", "brand", "browseNodeId", "condition", "currencyOfPreference", "deliveryFlags", "itemCount", "itemPage", "keywords", "languagesOfPreference", "maxPrice", "merchant", "minPrice", "minReviewsRating", "minSavingPercent", "partnerTag", "resources", "searchIndex", "sortBy", "title"]
+    __properties: ClassVar[List[str]] = ["actor", "artist", "author", "availability", "brand", "browseNodeId", "condition", "currencyOfPreference", "deliveryFlags", "itemCount", "itemPage", "keywords", "languagesOfPreference", "maxPrice", "minPrice", "minReviewsRating", "minSavingPercent", "partnerTag", "properties", "resources", "searchIndex", "sortBy", "title"]
 
     @field_validator('actor')
     def actor_validate_regular_expression(cls, value):
@@ -137,9 +136,6 @@ class SearchItemsRequestContent(BaseModel):
     @field_validator('partner_tag')
     def partner_tag_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if value is None:
-            return value
-
         if not re.match(r".*\S.*", value):
             raise ValueError(r"must validate the regular expression /.*\S.*/")
         return value
@@ -228,11 +224,11 @@ class SearchItemsRequestContent(BaseModel):
             "keywords": obj.get("keywords"),
             "languagesOfPreference": obj.get("languagesOfPreference"),
             "maxPrice": obj.get("maxPrice"),
-            "merchant": obj.get("merchant"),
             "minPrice": obj.get("minPrice"),
             "minReviewsRating": obj.get("minReviewsRating"),
             "minSavingPercent": obj.get("minSavingPercent"),
             "partnerTag": obj.get("partnerTag"),
+            "properties": obj.get("properties"),
             "resources": obj.get("resources"),
             "searchIndex": obj.get("searchIndex"),
             "sortBy": obj.get("sortBy"),

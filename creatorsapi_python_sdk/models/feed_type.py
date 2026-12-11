@@ -24,20 +24,20 @@ from enum import Enum
 from typing_extensions import Self
 
 
-class Merchant(str, Enum):
+class FeedType(str, Enum):
     """
-    The merchant parameter filters offers by merchant.
+    FeedType
     """
 
     """
     allowed enum values
     """
-    ALL = 'All'
-    AMAZON = 'Amazon'
+    PRODUCT_FEEDS = 'PRODUCT_FEEDS'
+    DEALS_FEEDS = 'DEALS_FEEDS'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
-        """Create an instance of Merchant from a JSON string"""
+        """Create an instance of FeedType from a JSON string"""
         return cls(json.loads(json_str))
 
 

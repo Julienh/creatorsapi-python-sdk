@@ -33,10 +33,7 @@ class Condition(str, Enum):
     allowed enum values
     """
     ANY = 'Any'
-    COLLECTIBLE = 'Collectible'
     NEW = 'New'
-    REFURBISHED = 'Refurbished'
-    USED = 'Used'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

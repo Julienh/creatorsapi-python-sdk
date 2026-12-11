@@ -23,13 +23,11 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from creatorsapi_python_sdk.models.condition import Condition
 from creatorsapi_python_sdk.models.get_items_resource import GetItemsResource
-from creatorsapi_python_sdk.models.item_id_type import ItemIdType
-from creatorsapi_python_sdk.models.merchant import Merchant
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -39,14 +37,12 @@ class GetItemsRequestContent(BaseModel):
     """ # noqa: E501
     partner_tag: Annotated[str, Field(strict=True, max_length=64)] = Field(description="An alphanumeric token that uniquely identifies a partner. If the value of PartnerType is Associates, enter your Store Id or tracking ID.", alias="partnerTag")
     item_ids: Annotated[List[Annotated[str, Field(strict=True)]], Field(min_length=1, max_length=10)] = Field(alias="itemIds")
-    additional_offers: Optional[StrictBool] = Field(default=None, description="Whether to retrieve additional offers outside the featured winners", alias="additionalOffers")
     condition: Optional[Condition] = None
     currency_of_preference: Optional[Annotated[str, Field(strict=True, max_length=100)]] = Field(default=None, description="Currency of preference in which the prices information should be returned in response. By default the prices are returned in the default currency of the marketplace. Expected currency code format is the ISO 4217 currency code (i.e. USD, EUR etc.).", alias="currencyOfPreference")
-    item_id_type: Optional[ItemIdType] = Field(default=None, alias="itemIdType")
     languages_of_preference: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=1000)]], Field(max_length=1)]] = Field(default=None, description="Languages in order of preference in which the item information should be returned in response. By default the item information is returned in the default language of the marketplace.", alias="languagesOfPreference")
-    merchant: Optional[Merchant] = None
+    properties: Optional[Dict[str, Annotated[str, Field(strict=True)]]] = Field(default=None, description="Reserved parameter for specifying key-value pairs. This is a flexible mechanism for passing additional context or metadata to the API.")
     resources: Optional[Annotated[List[GetItemsResource], Field(max_length=100)]] = None
-    __properties: ClassVar[List[str]] = ["partnerTag", "itemIds", "additionalOffers", "condition", "currencyOfPreference", "itemIdType", "languagesOfPreference", "merchant", "resources"]
+    __properties: ClassVar[List[str]] = ["partnerTag", "itemIds", "condition", "currencyOfPreference", "languagesOfPreference", "properties", "resources"]
 
     @field_validator('partner_tag')
     def partner_tag_validate_regular_expression(cls, value):
@@ -117,12 +113,10 @@ class GetItemsRequestContent(BaseModel):
         _obj = cls.model_validate({
             "partnerTag": obj.get("partnerTag"),
             "itemIds": obj.get("itemIds"),
-            "additionalOffers": obj.get("additionalOffers"),
             "condition": obj.get("condition"),
             "currencyOfPreference": obj.get("currencyOfPreference"),
-            "itemIdType": obj.get("itemIdType"),
             "languagesOfPreference": obj.get("languagesOfPreference"),
-            "merchant": obj.get("merchant"),
+            "properties": obj.get("properties"),
             "resources": obj.get("resources")
         })
         return _obj

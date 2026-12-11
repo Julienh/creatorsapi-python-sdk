@@ -57,6 +57,7 @@ from creatorsapi_python_sdk.models.dimension_based_attribute import DimensionBas
 from creatorsapi_python_sdk.models.error_data import ErrorData
 from creatorsapi_python_sdk.models.external_ids import ExternalIds
 from creatorsapi_python_sdk.models.feed import Feed
+from creatorsapi_python_sdk.models.feed_type import FeedType
 from creatorsapi_python_sdk.models.get_browse_nodes_request_content import GetBrowseNodesRequestContent
 from creatorsapi_python_sdk.models.get_browse_nodes_resource import GetBrowseNodesResource
 from creatorsapi_python_sdk.models.get_browse_nodes_response_content import GetBrowseNodesResponseContent
@@ -75,7 +76,6 @@ from creatorsapi_python_sdk.models.image_type import ImageType
 from creatorsapi_python_sdk.models.images import Images
 from creatorsapi_python_sdk.models.internal_server_exception_response_content import InternalServerExceptionResponseContent
 from creatorsapi_python_sdk.models.item import Item
-from creatorsapi_python_sdk.models.item_id_type import ItemIdType
 from creatorsapi_python_sdk.models.item_info import ItemInfo
 from creatorsapi_python_sdk.models.items_result import ItemsResult
 from creatorsapi_python_sdk.models.language_type import LanguageType
@@ -83,7 +83,6 @@ from creatorsapi_python_sdk.models.languages import Languages
 from creatorsapi_python_sdk.models.list_feeds_response_content import ListFeedsResponseContent
 from creatorsapi_python_sdk.models.list_reports_response_content import ListReportsResponseContent
 from creatorsapi_python_sdk.models.manufacture_info import ManufactureInfo
-from creatorsapi_python_sdk.models.merchant import Merchant
 from creatorsapi_python_sdk.models.money import Money
 from creatorsapi_python_sdk.models.multi_valued_attribute import MultiValuedAttribute
 from creatorsapi_python_sdk.models.offer_availability_v2 import OfferAvailabilityV2
@@ -101,6 +100,7 @@ from creatorsapi_python_sdk.models.rating import Rating
 from creatorsapi_python_sdk.models.refinement import Refinement
 from creatorsapi_python_sdk.models.refinement_bin import RefinementBin
 from creatorsapi_python_sdk.models.report_metadata import ReportMetadata
+from creatorsapi_python_sdk.models.report_type import ReportType
 from creatorsapi_python_sdk.models.resource_not_found_exception_response_content import ResourceNotFoundExceptionResponseContent
 from creatorsapi_python_sdk.models.saving_basis_type import SavingBasisType
 from creatorsapi_python_sdk.models.search_items_request_content import SearchItemsRequestContent
@@ -125,5 +125,6 @@ from creatorsapi_python_sdk.models.validation_exception_response_content import 
 from creatorsapi_python_sdk.models.variation_attribute import VariationAttribute
 from creatorsapi_python_sdk.models.variation_dimension import VariationDimension
 from creatorsapi_python_sdk.models.variation_summary import VariationSummary
+from creatorsapi_python_sdk.models.variation_summary_price import VariationSummaryPrice
 from creatorsapi_python_sdk.models.variations_result import VariationsResult
 from creatorsapi_python_sdk.models.website_sales_rank import WebsiteSalesRank

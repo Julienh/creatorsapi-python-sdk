@@ -28,7 +28,6 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from creatorsapi_python_sdk.models.condition import Condition
 from creatorsapi_python_sdk.models.get_variations_resource import GetVariationsResource
-from creatorsapi_python_sdk.models.merchant import Merchant
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -41,11 +40,11 @@ class GetVariationsRequestContent(BaseModel):
     condition: Optional[Condition] = None
     currency_of_preference: Optional[Annotated[str, Field(strict=True, max_length=100)]] = Field(default=None, description="Currency of preference in which the prices information should be returned in response. By default the prices are returned in the default currency of the marketplace. Expected currency code format is the ISO 4217 currency code (i.e. USD, EUR etc.). Example: 'USD'", alias="currencyOfPreference")
     languages_of_preference: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=1000)]], Field(max_length=1)]] = Field(default=None, description="Languages of preference in which the information should be returned in response. By default the information is returned in the default language of the marketplace. Expected locale format is the ISO 639 language code followed by underscore followed by the ISO 3166 country code (i.e. en_US, fr_CA etc.). Currently only single language of preference is supported. Example: ['en_US']", alias="languagesOfPreference")
-    merchant: Optional[Merchant] = None
+    properties: Optional[Dict[str, Annotated[str, Field(strict=True)]]] = Field(default=None, description="Reserved parameter for specifying key-value pairs. This is a flexible mechanism for passing additional context or metadata to the API.")
     resources: Optional[Annotated[List[GetVariationsResource], Field(max_length=100)]] = Field(default=None, description="Specifies the types of values to return. You can specify multiple resources in one request. Supports high-level resources such as: - BrowseNodeInfo resources (browse nodes, ancestor, sales rank, website sales rank) - Images resources (primary and variant images in small, medium, large sizes) - ItemInfo resources (title, features, product info, technical info, etc.) - OffersV2 resources (availability, condition, price, merchant info, deal details) - VariationSummary resources (price range, variation dimensions) - ParentASIN Default: ['ItemInfo.Title']")
     variation_count: Optional[Union[Annotated[float, Field(le=10, strict=True, ge=1)], Annotated[int, Field(le=10, strict=True, ge=1)]]] = Field(default=None, description="Number of variations to be returned per page in GetVariations. By default, GetVariations returns 10 variations per page. Valid range: 1-10. Type: Positive Integer Less than or equal to 10 Default: 10 Example: 10  Use this parameter to control how many variations are returned in each response. When combined with VariationPage, you can paginate through all available variations.", alias="variationCount")
     variation_page: Optional[Union[Annotated[float, Field(strict=True, ge=1)], Annotated[int, Field(strict=True, ge=1)]]] = Field(default=None, description="Page number of variations returned by GetVariations. By default, GetVariations returns the first page. Use VariationPage to return a subsection of the response. By default, there are 10 variations per page (configurable via VariationCount). Type: Positive Integer Default: 1 Example: 1", alias="variationPage")
-    __properties: ClassVar[List[str]] = ["partnerTag", "asin", "condition", "currencyOfPreference", "languagesOfPreference", "merchant", "resources", "variationCount", "variationPage"]
+    __properties: ClassVar[List[str]] = ["partnerTag", "asin", "condition", "currencyOfPreference", "languagesOfPreference", "properties", "resources", "variationCount", "variationPage"]
 
     @field_validator('partner_tag')
     def partner_tag_validate_regular_expression(cls, value):
@@ -126,7 +125,7 @@ class GetVariationsRequestContent(BaseModel):
             "condition": obj.get("condition"),
             "currencyOfPreference": obj.get("currencyOfPreference"),
             "languagesOfPreference": obj.get("languagesOfPreference"),
-            "merchant": obj.get("merchant"),
+            "properties": obj.get("properties"),
             "resources": obj.get("resources"),
             "variationCount": obj.get("variationCount"),
             "variationPage": obj.get("variationPage")
